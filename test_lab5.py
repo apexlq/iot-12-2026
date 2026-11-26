@@ -1,6 +1,6 @@
 import unittest
 
-from lab5 import Country, Land
+from lab5 import Country, Land, calculatePopulationDensity
 
 
 class LandTests(unittest.TestCase):
@@ -16,6 +16,11 @@ class LandTests(unittest.TestCase):
         self.assertEqual(land.get_countries(), [country])
         land.add_country(Country(name="Another"))
         self.assertEqual(len(land.get_countries()), 2)
+
+
+class PopulationDensityTests(unittest.TestCase):
+    def test_empty_country_list_returns_zero(self):
+        self.assertEqual(calculatePopulationDensity(), 0.0)
 
 
 if __name__ == "__main__":

@@ -146,6 +146,10 @@ class Land:
 
 def calculatePopulationDensity(*countries):
     print("\n--- Розрахунок густини населення ---")
+    if not countries:
+        print("Немає країн для розрахунку.")
+        return 0.0
+
     total_population = 0
     total_area = 0.0
 
