@@ -15,10 +15,10 @@ class Country:
         self.__name = name
         self.__capital = capital
         self.__code = code
-        self.__population = population
-        self.__area = area
-        self.__gdp = gdp
-        self.__government_type = government_type
+        self.set_population(population)
+        self.set_area(area)
+        self.set_gdp(gdp)
+        self.set_government_type(government_type)
         self.__founded_year = founded_year
 
     def __del__(self):
@@ -46,24 +46,32 @@ class Country:
         return self.__population
 
     def set_population(self, population):
+        if population < 0:
+            raise ValueError("Population cannot be negative")
         self.__population = population
 
     def get_area(self):
         return self.__area
 
     def set_area(self, area):
+        if area <= 0:
+            raise ValueError("Area must be positive")
         self.__area = area
 
     def get_gdp(self):
         return self.__gdp
 
     def set_gdp(self, gdp):
+        if gdp < 0:
+            raise ValueError("GDP cannot be negative")
         self.__gdp = gdp
 
     def get_government_type(self):
         return self.__government_type
 
     def set_government_type(self, government_type):
+        if not isinstance(government_type, GovernmentType):
+            raise TypeError("government_type must be a GovernmentType")
         self.__government_type = government_type
 
     def get_founded_year(self):
