@@ -112,7 +112,7 @@ class Land:
         self.__hemisphere = hemisphere
 
     def get_countries(self):
-        return self.__countries
+        return self.__countries.copy()
 
     def set_countries(self, countries):
         self.__countries = countries
